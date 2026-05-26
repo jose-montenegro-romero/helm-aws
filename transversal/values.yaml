@@ -159,3 +159,20 @@ nodeSelector: {}
 tolerations: []
 
 affinity: {}
+
+# Configuración del ConfigMap
+configMap:
+  # Habilita la creación del ConfigMap
+  enabled: false
+  # Opcional: Sobrescribir el nombre del ConfigMap (por defecto usa fullname)
+  name: ""
+  # Ruta donde se montará el ConfigMap como volumen en el contenedor (dejar vacío si no se desea montar)
+  mountPath: ""
+  # Si es true, inyecta todas las claves del ConfigMap como variables de entorno (envFrom)
+  asEnv: false
+  # Datos clave-valor a incluir en el ConfigMap
+  data:
+    app.properties: |
+      key1=value1
+      key2=value2
+    database.url: "jdbc:mysql://localhost:3306/db"
